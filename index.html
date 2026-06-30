@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .calculator {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+    width: 340px;
+  }
+  .display {
+    background: rgba(0,0,0,0.35);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+    text-align: right;
+  }
+  .result { color: #fff; font-size: 42px; font-weight: 300; }
+  .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  button { height: 66px; border-radius: 16px; border: none; font-size: 20px; cursor: pointer; color: #fff; }
+  .btn-num { background: rgba(255,255,255,0.1); }
+  .btn-op { background: rgba(139,92,246,0.35); }
+  .btn-eq { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+  .btn-clear { background: rgba(239,68,68,0.25); }
+  .btn-zero { grid-column: span 2; }
+</style>
+</head>
+<body>
+<div class="calculator">
+  <div class="display">
+    <div class="result" id="result">0</div>
+  </div>
+  <div class="buttons">
+    <button class="btn-clear" onclick="clearAll()">AC</button>
+    <button class="btn-op" onclick="toggleSign()">+/-</button>
+    <button class="btn-op" onclick="percent()">%</button>
+    <button class="btn-op" onclick="setOp('/')">÷</button>
+    <button class="btn-num" onclick="appendNum('7')">7</button>
+    <button class="btn-num" onclick="appendNum('8')">8</button>
+    <button class="btn-num" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="setOp('*')">×</button>
+    <button class="btn-num" onclick="appendNum('4')">4</button>
+    <button class="btn-num" onclick="appendNum('5')">5</button>
+    <button class="btn-num" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="setOp('-')">−</button>
+    <button class="btn-num" onclick="appendNum('1')">1</button>
+    <button class="btn-num" onclick="appendNum('2')">2</button>
+    <button class="btn-num" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="setOp('+')">+</button>
+    <button class="btn-num btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-num" onclick="appendDot()">.</button>
+    <button class="btn-eq" onclick="calculate()">=</button>
+  </div>
+</div>
+<script>
+let cur='0',prev='',op=null,reset=false;
+const r=document.getElementById('result');
+function upd(){r.textContent=cur;}
+function appendNum(n){if(reset){cur='';reset=false;}cur=cur==='0'?n:cur+n;upd();}
+function appendDot(){if(!cur.includes('.'))cur+='.';upd();}
+function setOp(o){prev=cur;op=o;reset=true;}
+function calculate(){if(!op||!prev)return;const a=parseFloat(prev),b=parseFloat(cur);let res;if(op==='+')res=a+b;else if(op==='-')res=a-b;else if(op==='*')res=a*b;else if(op==='/')res=b?a/b:'Err';cur=String(parseFloat(res.toFixed(10)));op=null;reset=true;upd();}
+function clearAll(){cur='0';prev='';op=null;reset=false;upd();}
+function toggleSign(){cur=cur.startsWith('-')?cur.slice(1):'-'+cur;upd();}
+function percent(){cur=String(parseFloat(cur)/100);upd();}
+</script>
+</body>
+</html>
